@@ -184,7 +184,7 @@ class MediadorAutenticacion:
                                rol,
                                direccion if rol == "restaurante" else None
                            ))
-
+            conexion.commit()
         finally:
             conexion.close()
 

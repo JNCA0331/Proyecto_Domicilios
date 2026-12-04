@@ -208,7 +208,6 @@ class AdministradorUI:
     def mostrar_restaurantes(self):
 
         restaurantes = self.mediador.listar_usuarios("restaurante")
-
         lista = ft.Column(spacing=10)
 
         for restaurante in restaurantes:
@@ -256,6 +255,7 @@ class AdministradorUI:
                 self.nombre_restaurante,
                 self.usuario_restaurante,
                 self.contrasena_restaurante,
+                self.direccion_restaurante,
 
                 ft.Button(
                     "Registrar restaurante",
@@ -294,19 +294,28 @@ class AdministradorUI:
             self.page.update()
             return
 
-        nuevo_restaurante = Restaurante(nombre, usuario)
+        direccion = self.direccion_restaurante.value.strip()
+
+        if not direccion:
+            self.mensaje_restaurante.value = "Ingresa la dirección del restaurante"
+            self.page.update()
+            return
+
+        nuevo_restaurante = Restaurante(nombre, usuario, direccion)
 
         try:
 
             self.mediador.registrar_usuario(
                 nuevo_restaurante,
                 contrasena,
-                self.usuario
+                self.usuario,
+                direccion
             )
 
-            self.nombre_restaurante.value = ""
-            self.usuario_restaurante.value = ""
-            self.contrasena_restaurante.value = ""
+            self.nombre_restaurante,
+            self.direccion_restaurante,
+            self.usuario_restaurante,
+            self.contrasena_restaurante,
 
             self.mensaje_restaurante.value = "Restaurante registrado correctamente"
 

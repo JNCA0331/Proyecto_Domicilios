@@ -1,4 +1,6 @@
+
 import flet as ft
+from pathlib import Path
 from interfaz.login import Login
 
 def main(page: ft.Page):
@@ -6,6 +8,10 @@ def main(page: ft.Page):
     page.title = "Plataforma de Domicilios"
     page.bgcolor = "#CFFFE2"
 
+    ruta_icono = Path(__file__).parent / "recursos" / "icono.ico"
+
+
+    page.window.icon = str(ruta_icono.resolve())
     page.window.maximized = True
 
     page.padding = 0
