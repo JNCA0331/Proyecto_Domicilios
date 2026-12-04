@@ -279,7 +279,7 @@ classDiagram
     SistemaDomicilios *-- IndicadoresLED
     SistemaDomicilios *-- PantallaOLED
 ```
-
+url wokwi:https://wokwi.com/projects/new/micropython-esp32
 ---
 
 ## 📁 Estructura del proyecto
