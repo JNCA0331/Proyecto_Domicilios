@@ -1,4 +1,3 @@
-
 import flet as ft
 from pathlib import Path
 from interfaz.login import Login
