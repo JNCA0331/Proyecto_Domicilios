@@ -17,15 +17,29 @@ class AdministradorUI:
         self.BLANCO = "#FFFFFF"
         self.NEGRO = "#000000"
 
+        self.direccion_restaurante = ft.TextField(
+            label="Dirección del restaurante",
+            prefix_icon=ft.Icons.LOCATION_ON,
+            border_radius=20,
+            width=350
+        )
+    #Primer pantalla
         self.contenido = ft.Container(
             expand=True,
             padding=30
         )
         self.mediador = MediadorAutenticacion()
-    #restaurantes
+
+    #Restaurantes
         self.nombre_restaurante = ft.TextField(
             label="Nombre del restaurante",
             width=300
+        )
+        self.direccion_restaurante = ft.TextField(
+            label="Dirección del restaurante",
+            prefix_icon=ft.Icons.LOCATION_ON,
+            border_radius=20,
+            width=350
         )
 
         self.usuario_restaurante = ft.TextField(

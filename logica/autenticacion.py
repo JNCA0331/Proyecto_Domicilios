@@ -37,7 +37,13 @@ class MediadorAutenticacion:
                 rol TEXT NOT NULL
             )
         """)
+        cursor.execute("PRAGMA table_info(usuarios)")
+        columnas = [columna[1] for columna in cursor.fetchall()]
 
+        if "direccion" not in columnas:
+            cursor.execute(
+                "ALTER TABLE usuarios ADD COLUMN direccion TEXT"
+            )
         conexion.commit()
         conexion.close()
 
@@ -92,8 +98,9 @@ class MediadorAutenticacion:
         conexion = self.conectar()
         cursor = conexion.cursor()
 
+
         cursor.execute("""
-            SELECT nombre, usuario, password_hash, salt, rol
+            SELECT nombre, usuario, password_hash, salt, rol, direccion
             FROM usuarios
             WHERE usuario = ?
         """, (usuario,))
@@ -104,7 +111,7 @@ class MediadorAutenticacion:
         if resultado is None:
             return None
 
-        nombre, usuario, password_hash, salt, rol = resultado
+        nombre, usuario, password_hash, salt, rol, direccion = resultado
 
         hash_ingresado = self.generar_hash(
             contrasena,
@@ -128,9 +135,12 @@ class MediadorAutenticacion:
         if clase_usuario is None:
             return None
 
+        if rol == "restaurante":
+            return Restaurante(nombre, usuario, direccion or "")
+
         return clase_usuario(nombre, usuario)
 
-    def registrar_usuario(self, usuario, contrasena, administrador):
+    def registrar_usuario(self, usuario, contrasena, administrador, direccion=None):
 
         if not isinstance(administrador, Administrador):
             raise PermissionError(
@@ -141,6 +151,12 @@ class MediadorAutenticacion:
             raise ValueError("La contraseña no puede estar vacía")
 
         rol = usuario.obtener_rol()
+
+        if rol == "restaurante":
+            direccion = direccion.strip() if direccion else ""
+
+            if not direccion:
+                raise ValueError("La dirección del restaurante es obligatoria")
 
         if rol not in ("restaurante", "domiciliario"):
             raise ValueError("Tipo de usuario no permitido")
@@ -158,17 +174,16 @@ class MediadorAutenticacion:
         try:
             cursor.execute("""
                            INSERT INTO usuarios
-                               (nombre, usuario, password_hash, salt, rol)
-                           VALUES (?, ?, ?, ?, ?)
+                               (nombre, usuario, password_hash, salt, rol, direccion)
+                           VALUES (?, ?, ?, ?, ?, ?)
                            """, (
                                usuario.nombre,
                                usuario.usuario,
                                password_hash,
                                salt,
-                               rol
+                               rol,
+                               direccion if rol == "restaurante" else None
                            ))
-
-            conexion.commit()
 
         finally:
             conexion.close()

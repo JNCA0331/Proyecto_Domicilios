@@ -15,8 +15,12 @@ class Administrador(Usuario):
 
 class Restaurante(Usuario):
 
-    def obtener_rol(self):
-        return "restaurante"
+        def __init__(self, nombre, usuario, direccion):
+            super().__init__(nombre, usuario)
+            self.direccion = direccion
+
+        def obtener_rol(self):
+            return "restaurante"
 
 
 class Domiciliario(Usuario):
